@@ -56,7 +56,7 @@ function getTotalQuestionsForWorld(slug) {
 
 export default function MainMenu() {
   const router = useRouter();
-  const { user, loading, progress, logout, previewUnlockAll } = useAuth();
+  const { user, loading, progress, logout } = useAuth();
   const [showCalendar, setShowCalendar] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const streakButtonRef = useRef(null);
@@ -95,8 +95,8 @@ export default function MainMenu() {
   }
 
   const levels = WORLD_ORDER.map((w, index) => {
-    // Unlock all worlds in Preview Mode, otherwise require previous world completion
-    const prevComplete = previewUnlockAll || index === 0 || isWorldComplete(WORLD_ORDER[index - 1].slug);
+    // Require previous world completion to unlock subsequent worlds
+    const prevComplete = index === 0 || isWorldComplete(WORLD_ORDER[index - 1].slug);
     return {
       ...w,
       status: prevComplete ? "unlocked" : "locked",

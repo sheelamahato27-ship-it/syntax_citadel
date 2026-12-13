@@ -2,7 +2,57 @@
 
 import React from 'react';
 
+const WORLD_BACKGROUNDS = {
+  mainmenu: {
+    src: '/assets/mainmenu-bg.jpg',
+    overlay: 'from-slate-950/55 via-slate-950/35 to-slate-950/75',
+  },
+  forest: {
+    src: '/assets/forest-bg.jpg',
+    overlay: 'from-[#03130f]/60 via-[#03130f]/35 to-[#020f0b]/75',
+  },
+  iceworld: {
+    src: '/assets/iceworld-bg.jpg',
+    overlay: 'from-slate-950/65 via-slate-950/45 to-slate-950/75',
+    showIceGrid: true,
+  },
+  desert: {
+    src: '/assets/desert-bg.jpg',
+    overlay: 'from-slate-950/55 via-amber-950/30 to-slate-950/75',
+  },
+  ocean: {
+    src: '/assets/ocean-bg.jpg',
+    overlay: 'from-slate-950/55 via-blue-950/35 to-slate-950/75',
+  },
+  volcano: {
+    src: '/assets/volcano-bg.jpg',
+    overlay: 'from-slate-950/60 via-red-950/30 to-slate-950/75',
+  },
+  sky: {
+    src: '/assets/sky-bg.jpg',
+    overlay: 'from-slate-950/60 via-indigo-950/35 to-slate-950/75',
+  },
+  cave: {
+    src: '/assets/cave-bg.jpg',
+    overlay: 'from-slate-950/60 via-slate-950/35 to-slate-950/75',
+  },
+  swamp: {
+    src: '/assets/swamp-bg.jpg',
+    overlay: 'from-slate-950/60 via-lime-950/35 to-slate-950/75',
+  },
+  tundra: {
+    src: '/assets/tundra-bg.jpg',
+    overlay: 'from-slate-950/60 via-slate-900/35 to-slate-950/75',
+  },
+  space: {
+    src: '/assets/space-bg.jpg',
+    overlay: 'from-slate-950/60 via-violet-950/35 to-slate-950/75',
+  },
+};
+
 export default function WorldBackground({ variant = 'mainmenu' }) {
+  const bg = WORLD_BACKGROUNDS[variant];
+
   return (
     <div
       className="fixed inset-0 pointer-events-none overflow-hidden z-0"
@@ -12,114 +62,17 @@ export default function WorldBackground({ variant = 'mainmenu' }) {
         <div className="sc-grid-perspective absolute inset-x-[-30%] bottom-[-25%] h-[65vh] opacity-55" />
       )}
 
-      {variant === 'mainmenu' && (
+      {bg && (
         <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/mainmenu-bg.jpg')" }}
+          <img
+            src={bg.src}
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+            className="sc-animate-bg-pan absolute -inset-[1.5%] w-[103%] h-[103%] max-w-none object-cover object-center select-none"
           />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/55 via-slate-950/35 to-slate-950/75" />
-        </>
-      )}
-
-      {variant === 'forest' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/forest-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-[#03130f]/60 via-[#03130f]/35 to-[#020f0b]/75" />
-        </>
-      )}
-
-      {variant === 'iceworld' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/iceworld-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/65 via-slate-950/45 to-slate-950/75" />
-          <div className="sc-ice-grid absolute inset-0 opacity-20" />
-        </>
-      )}
-
-      {variant === 'desert' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/desert-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/55 via-amber-950/30 to-slate-950/75" />
-        </>
-      )}
-
-      {variant === 'ocean' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/ocean-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/55 via-blue-950/35 to-slate-950/75" />
-        </>
-      )}
-
-      {variant === 'volcano' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/volcano-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/60 via-red-950/30 to-slate-950/75" />
-        </>
-      )}
-
-      {variant === 'sky' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/sky-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/60 via-indigo-950/35 to-slate-950/75" />
-        </>
-      )}
-
-      {variant === 'cave' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/cave-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/60 via-slate-950/35 to-slate-950/75" />
-        </>
-      )}
-
-      {variant === 'swamp' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/swamp-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/60 via-lime-950/35 to-slate-950/75" />
-        </>
-      )}
-
-      {variant === 'tundra' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/tundra-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/60 via-slate-900/35 to-slate-950/75" />
-        </>
-      )}
-
-      {variant === 'space' && (
-        <>
-          <div
-            className="sc-animate-bg-pan absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/assets/space-bg.jpg')" }}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-slate-950/60 via-violet-950/35 to-slate-950/75" />
+          <div className={`absolute inset-0 bg-linear-to-b ${bg.overlay}`} />
+          {bg.showIceGrid && <div className="sc-ice-grid absolute inset-0 opacity-20" />}
         </>
       )}
     </div>

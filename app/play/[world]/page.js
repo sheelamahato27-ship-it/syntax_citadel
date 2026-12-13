@@ -64,7 +64,7 @@ export default function WorldLevels() {
   const worldData = WORLD_DATA[world];
   const pathAccent = WORLD_PATH_COLORS[world] || '#10b981';
 
-  const { user, loading, progress, previewUnlockAll } = useAuth();
+  const { user, loading, progress } = useAuth();
   const [showCalendar, setShowCalendar] = useState(false);
   const [shakingLevelId, setShakingLevelId] = useState(null);
   const [lockedNotice, setLockedNotice] = useState('');
@@ -116,7 +116,7 @@ export default function WorldLevels() {
   // Build the 1-10 level list with real unlock + completion status
   const levels = Array.from({ length: 10 }, (_, i) => {
     const levelId = i + 1;
-    const prevComplete = previewUnlockAll || levelId === 1 || isLevelComplete(levelId - 1);
+    const prevComplete = levelId === 1 || isLevelComplete(levelId - 1);
     const cleared = isLevelComplete(levelId);
     return { id: levelId, status: prevComplete ? "unlocked" : "locked", cleared };
   });

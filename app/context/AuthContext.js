@@ -11,7 +11,6 @@ export function AuthProvider({ children }) {
   const [progress, setProgress] = useState(null);
   const [activeDates, setActiveDates] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [previewUnlockAll, setPreviewUnlockAll] = useState(false);
   const router = useRouter();
 
   // Helper to persist user state both in React state and in localStorage
@@ -93,9 +92,6 @@ export function AuthProvider({ children }) {
         if (savedProgress) {
           setProgress(JSON.parse(savedProgress));
         }
-        const savedPreview = localStorage.getItem("syntax_citadel_preview_unlock");
-        // Default to true for easy design preview unless explicitly turned off
-        setPreviewUnlockAll(savedPreview !== "false");
       } catch (e) {
         console.warn("Could not parse cached local storage data:", e);
       }
@@ -309,16 +305,6 @@ export function AuthProvider({ children }) {
     return [];
   }
 
-  const togglePreviewUnlockAll = useCallback(() => {
-    setPreviewUnlockAll((prev) => {
-      const next = !prev;
-      if (typeof window !== "undefined") {
-        localStorage.setItem("syntax_citadel_preview_unlock", String(next));
-      }
-      return next;
-    });
-  }, []);
-
   return (
     <AuthContext.Provider
       value={{
@@ -326,8 +312,6 @@ export function AuthProvider({ children }) {
         progress,
         activeDates,
         loading,
-        previewUnlockAll,
-        togglePreviewUnlockAll,
         signup,
         login,
         logout,

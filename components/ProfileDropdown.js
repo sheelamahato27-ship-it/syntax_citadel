@@ -24,7 +24,7 @@ export function getRankTitle(points) {
 
 export default function ProfileDropdown({ onClose, anchorRef }) {
   const router = useRouter();
-  const { user, progress, logout, previewUnlockAll, togglePreviewUnlockAll } = useAuth();
+  const { user, progress, logout } = useAuth();
   const [mounted, setMounted] = useState(false);
   const [coords, setCoords] = useState(null);
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
@@ -233,25 +233,6 @@ export default function ProfileDropdown({ onClose, anchorRef }) {
                 <p className="text-sm font-black text-emerald-400">{solvedCount} Done</p>
               </div>
             </div>
-          </div>
-
-          {/* Preview Mode Toggle: Unlock All Worlds & Levels */}
-          <div className="mt-3 pt-3 border-t border-zinc-800/80 flex items-center justify-between gap-2">
-            <div>
-              <p className="text-[11px] font-bold text-zinc-200">🔓 Preview Mode</p>
-              <p className="text-[10px] text-zinc-400">Unlock all worlds &amp; levels</p>
-            </div>
-            <button
-              type="button"
-              onClick={togglePreviewUnlockAll}
-              className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border transition cursor-pointer ${
-                previewUnlockAll
-                  ? "bg-emerald-500/20 border-emerald-400/60 text-emerald-300"
-                  : "bg-zinc-900 border-zinc-700 text-zinc-400"
-              }`}
-            >
-              {previewUnlockAll ? "ON" : "OFF"}
-            </button>
           </div>
 
           {/* Action Button: Logout or Login */}
